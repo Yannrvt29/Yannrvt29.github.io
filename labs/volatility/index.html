@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Volatility Atlas · Surface &amp; risk</title>
+    <style>
+      :root {
+  color-scheme: dark;
+  --bg: #111820;
+  --card: #1a2530;
+  --stroke: #35444f;
+  --ice: #6cdac9;
+  --sun: #ffbf7e;
+  --txt: #eef5ef;
+  --soft: #b0c1c8;
+  font:
+    15px/1.45 "Inter",
+    "Segoe UI",
+    sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1510px;
+  margin: auto;
+  padding: 0 clamp(14px, 4.5vw, 75px) 25px;
+}
+header,
+.intro,
+.head,
+nav,
+.under,
+.scale,
+.key,
+.readout,
+dl div,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--stroke);
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+header a {
+  font-size: 13px;
+  text-decoration: none;
+}
+.brand {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.brand i {
+  background: var(--ice);
+  color: #182a2e;
+  font: 700 29px/27px Georgia;
+  width: 29px;
+  height: 29px;
+  text-align: center;
+  border-radius: 4px;
+}
+.intro {
+  padding: 21px 0 16px;
+}
+.eyebrow,
+th {
+  font:
+    650 10px/1.4 Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--ice);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font:
+    500 clamp(43px, 5.1vw, 77px) / 1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 4px 0 6px;
+}
+h2 {
+  font-size: clamp(20px, 2vw, 29px);
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+  margin: 4px 0 8px;
+}
+p,
+.under,
+.key,
+footer {
+  color: var(--soft);
+}
+.intro p {
+  font-size: 15px;
+}
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft);
+}
+.intro label,
+.slice > label:first-of-type,
+.shocks > label:first-of-type {
+  display: grid;
+  gap: 3px;
+}
+input,
+select,
+button {
+  font: inherit;
+  color: var(--txt);
+}
+button,
+select {
+  background: #20313b;
+  border: 1px solid #536571;
+  border-radius: 4px;
+  padding: 6px 9px;
+  font-size: 13px;
+}
+button {
+  cursor: pointer;
+}
+a:focus-visible,
+canvas:focus-visible,
+input:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+nav {
+  justify-content: flex-start;
+  gap: 0;
+  border-bottom: 1px solid var(--stroke);
+  margin: 0 0 15px;
+}
+nav button {
+  border: 0;
+  border-radius: 0;
+  padding: 9px 13px;
+  background: none;
+  color: var(--soft);
+}
+nav button[aria-pressed="true"] {
+  color: var(--ice);
+  box-shadow: inset 0 -2px var(--ice);
+}
+nav span {
+  margin-left: auto;
+  color: var(--soft);
+  font:
+    12px Consolas,
+    monospace;
+}
+.layout,
+.bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(265px, 1fr);
+  gap: 14px;
+}
+.bottom {
+  margin-top: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.panel {
+  padding: 16px 19px;
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  min-width: 0;
+}
+.landscape {
+  background: radial-gradient(ellipse at 63% 55%, #273947, #17232e 75%);
+}
+.panel p {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.head {
+  align-items: flex-start;
+}
+#mesh {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 22vw, 350px);
+  cursor: grab;
+  touch-action: none;
+}
+#mesh:active {
+  cursor: grabbing;
+}
+.under,
+.key,
+.scale {
+  font:
+    11px Consolas,
+    monospace;
+}
+.scale {
+  gap: 5px;
+}
+.scale i {
+  height: 6px;
+  width: 65px;
+  background: linear-gradient(90deg, #4d70ce, #64ceca, #f9c177);
+}
+.slice > label:last-of-type,
+.shocks > label:not(:first-of-type) {
+  display: flex;
+  justify-content: space-between;
+  margin: 9px 0 2px;
+}
+.slice select,
+.shocks select {
+  width: 100%;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--ice);
+  margin: 6px 0;
+}
+.key {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.key span:first-child {
+  color: var(--ice);
+}
+.key span:last-child {
+  color: var(--sun);
+}
+.readout {
+  border-top: 1px solid var(--stroke);
+  padding-top: 8px;
+  font-size: 12px;
+  color: var(--soft);
+}
+.readout b {
+  font:
+    600 19px Consolas,
+    monospace;
+  color: var(--txt);
+  margin-left: 5px;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#smile {
+  max-height: 184px;
+}
+#pnlChart {
+  max-height: 266px;
+}
+svg text {
+  font:
+    12px Consolas,
+    monospace;
+  fill: var(--soft);
+}
+dl {
+  margin: 5px 0;
+}
+dl div,
+td,
+th {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--stroke);
+  font-size: 13px;
+}
+dd,
+td:last-child {
+  margin: 0;
+  font:
+    14px Consolas,
+    monospace;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+}
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+th {
+  font-size: 10px;
+}
+.shocks button {
+  margin-top: 9px;
+}
+footer {
+  margin-top: 15px;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 750px) {
+  .layout,
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .intro h1 {
+    font-size: 44px;
+  }
+  .panel {
+    padding: 13px;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+  nav span {
+    width: 100%;
+    padding: 5px 0;
+  }
+  .head {
+    flex-wrap: wrap;
+  }
+  .under {
+    flex-wrap: wrap;
+  }
+  #mesh {
+    height: 252px;
+  }
+  .readout {
+    flex-wrap: wrap;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://yannrvt29.github.io/"
+          ><i aria-hidden="true">∿</i> Yann / Research</a
+        ><a href="https://github.com/Yannrvt29/Volatility-Surface"
+          >Source &amp; methods ↗</a
+        >
+      </header>
+      <section class="intro">
+        <div>
+          <div class="eyebrow">Options research</div>
+          <h1>Volatility Atlas</h1>
+          <p>Explore the price of optionality across strikes and expiries.</p>
+        </div>
+        <label>Underlying<select id="market"></select></label>
+      </section>
+      <nav>
+        <button id="surfaceTab" aria-pressed="true">Surface explorer</button
+        ><button id="riskTab" aria-pressed="false">Trade &amp; hedge</button
+        ><span id="source"></span>
+      </nav>
+      <section id="surface">
+        <div class="layout">
+          <section class="panel landscape">
+            <div class="head">
+              <div>
+                <div class="eyebrow">Fitted implied volatility</div>
+                <h2>The surface</h2>
+              </div>
+              <button id="reset">Reset view</button>
+            </div>
+            <canvas
+              id="mesh"
+              tabindex="0"
+              role="img"
+              aria-label="Rotatable implied volatility surface. Drag or use arrow keys to rotate. Selected maturity is highlighted."
+            ></canvas>
+            <div class="under">
+              <span>Drag to rotate · click to inspect</span>
+              <div class="scale">
+                <span id="low"></span><i></i><span id="high"></span>
+              </div>
+            </div>
+          </section>
+          <section class="panel slice">
+            <div class="eyebrow">Maturity slice</div>
+            <h2 id="sliceTitle">Volatility smile</h2>
+            <label>Expiry<select id="tenor"></select></label>
+            <svg
+              id="smile"
+              viewBox="0 0 400 207"
+              role="img"
+              aria-label="Fitted smile, training marks and withheld quotes"
+            ></svg>
+            <div class="key">
+              <span>━ SSVI</span><span>● Fit marks</span><span>◇ Held out</span>
+            </div>
+            <label for="moneyness">Inspect strike <b id="mLabel"></b></label
+            ><input
+              id="moneyness"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="60"
+            />
+            <div class="readout">
+              <span>Strike <b id="strike"></b></span
+              ><span>Fitted IV <b id="iv"></b></span>
+            </div>
+          </section>
+        </div>
+        <div class="bottom">
+          <section class="panel">
+            <div class="eyebrow">Unseen strikes</div>
+            <h2>Interpolation scorecard</h2>
+            <p id="hold"></p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>RMSE, vol pts ↓</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </section>
+          <section class="panel">
+            <div class="eyebrow">Surface constraints</div>
+            <h2>Static arbitrage checks</h2>
+            <dl id="diagnostics"></dl>
+            <p>
+              Calendar checks compare total variance at fixed log-forward
+              moneyness. The density factor tests butterfly convexity.
+            </p>
+          </section>
+        </div>
+      </section>
+      <section id="risk" hidden>
+        <div class="layout">
+          <section class="panel">
+            <div class="head">
+              <div>
+                <div class="eyebrow">European option strategy</div>
+                <h2>Reprice the book</h2>
+              </div>
+              <select id="structure" aria-label="Strategy">
+                <option value="straddle">Long ATM straddle</option>
+                <option value="put">90/100 put spread</option>
+                <option value="rr">90/110 risk reversal</option>
+              </select>
+            </div>
+            <p id="legs"></p>
+            <svg
+              id="pnlChart"
+              viewBox="0 0 660 220"
+              role="img"
+              aria-label="Repriced scenario profit and loss against a sweep of forward moves"
+            ></svg>
+            <div class="key">
+              <span>━ Options only</span><span>━ With initial delta hedge</span>
+            </div>
+            <div class="readout">
+              <span>Options P&amp;L <b id="rawPnl"></b></span
+              ><span>Hedged P&amp;L <b id="netPnl"></b></span>
+            </div>
+            <p>
+              Units per 100 of initial forward notional. Instantaneous
+              mark-to-model scenarios at fixed time to expiry.
+            </p>
+          </section>
+          <section class="panel shocks">
+            <div class="eyebrow">Scenario controls</div>
+            <h2>Stress the surface</h2>
+            <label>Expiry<select id="riskTenor"></select></label>
+            <label for="move">Forward move <b id="moveV"></b></label
+            ><input id="move" type="range" min="-15" max="15" value="-5" />
+            <label for="level">Parallel IV shift <b id="levelV"></b></label
+            ><input id="level" type="range" min="-6" max="10" value="3" />
+            <label for="twist">Skew twist <b id="twistV"></b></label
+            ><input id="twist" type="range" min="-8" max="8" value="0" />
+            <button id="clear">Zero shocks</button>
+          </section>
+        </div>
+        <div class="bottom">
+          <section class="panel">
+            <div class="eyebrow">Ordered full revaluation</div>
+            <h2>Where did P&amp;L come from?</h2>
+            <dl id="attribution"></dl>
+          </section>
+          <section class="panel">
+            <div class="eyebrow">Hedge assumptions</div>
+            <h2>One hedge at inception</h2>
+            <p>
+              The forward hedge offsets the initial sensitivity of the whole
+              position, including the fitted smile. The strike stays fixed as
+              the forward moves. No time passes and the discount factor stays
+              fixed.
+            </p>
+            <p>
+              A positive skew twist lifts high-strike IV and lowers low-strike
+              IV. Shocked marks can violate the fitted surface constraints.
+              Trading costs and hedge rebalancing are excluded.
+            </p>
+          </section>
+        </div>
+      </section>
+      <footer>
+        SSVI calibration · Forward Black valuation
+        <span
+          >One vol point = one percentage point of annualised implied
+          volatility</span
+        >
+      </footer>
+      <details style="margin-top: 8px; color: var(--soft); font-size: 11px">
+        <summary>Data credit and licence</summary>
+        <p>
+          DAX fixture from QuantLib’s Heston calibration test, after A. Sepp.
+          Source file copyright (C) 2005, 2007, 2009, 2010, 2012, 2014, 2017
+          Klaus Spanderen and (C) 2022 Ignacio Anguita. Volatilities transcribed
+          into CSV and forwards derived from the supplied zero rates.
+        </p>
+        <pre style="white-space: pre-wrap">
+Copyright (C) 2000, 2001, 2002, 2003 RiskMap srl
+
+Copyright (C) 2001, 2002, 2003 Nicolas Di Césaré
+Copyright (C) 2001, 2002, 2003 Sadruddin Rejeb
+
+Copyright (C) 2002, 2003, 2004 Decillion Pty(Ltd)
+Copyright (C) 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015 Ferdinando Ametrano
+
+Copyright (C) 2003 Kawanishi Tomoya
+Copyright (C) 2003 Niels Elken Sønderby
+Copyright (C) 2003, 2004 Roman Gitlin
+Copyright (C) 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 StatPro Italia srl
+Copyright (C) 2003, 2004, 2007 Neil Firth
+
+Copyright (C) 2004 FIMAT Group
+Copyright (C) 2004 Gianni Piolanti
+Copyright (C) 2004 Jeff Yu
+Copyright (C) 2004 M-Dimension Consulting Inc.
+Copyright (C) 2004 Mike Parker
+Copyright (C) 2004 Walter Penschke
+Copyright (C) 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026 Klaus Spanderen
+
+Copyright (C) 2005 Charles Whitmore
+Copyright (C) 2005 Sercan Atalik
+Copyright (C) 2005, 2006 Theo Boafo
+Copyright (C) 2005, 2006, 2007 Joseph Wang
+Copyright (C) 2005, 2006, 2007, 2009 Piter Dias
+Copyright (C) 2005, 2006, 2008 Toyin Akin
+Copyright (C) 2005, 2013 Gary Kennedy
+
+Copyright (C) 2006 Richard Gould
+Copyright (C) 2006 Silvia Frasson
+Copyright (C) 2006 Warren Chou
+Copyright (C) 2006 Yiping Chen
+Copyright (C) 2006, 2007 Banca Profilo S.p.A.
+Copyright (C) 2006, 2007 Chiara Fornarola
+Copyright (C) 2006, 2007 Cristina Duminuco
+Copyright (C) 2006, 2007 François du Vignaud
+Copyright (C) 2006, 2007 Giorgio Facchinetti
+Copyright (C) 2006, 2007 Katiuscia Manzoni
+Copyright (C) 2006, 2007 Marco Bianchetti
+Copyright (C) 2006, 2007 Mario Pucci
+Copyright (C) 2006, 2007, 2008 Allen Kuo
+Copyright (C) 2006, 2007, 2008, 2009, 2010 Mark Joshi
+Copyright (C) 2006, 2007, 2008, 2009, 2012 Roland Lichters
+
+Copyright (C) 2007 Affine Group Limited
+Copyright (C) 2007 Gang Liang
+Copyright (C) 2007 Richard Gomes
+Copyright (C) 2007, 2008 Laurent Hoffmann
+Copyright (C) 2007, 2008, 2009, 2010, 2011 Chris Kenyon
+
+Copyright (C) 2008 Florent Grenier
+Copyright (C) 2008 Francesca Mariani
+Copyright (C) 2008 Francesco Zirilli
+Copyright (C) 2008 Frank Hövermann
+Copyright (C) 2008 J. Erik Radmall
+Copyright (C) 2008 John Maiden
+Copyright (C) 2008 Lorella Fatone
+Copyright (C) 2008 Marek Glowacki
+Copyright (C) 2008 Maria Cristina Recchioni
+Copyright (C) 2008 Paul Farrington
+Copyright (C) 2008 Piero Del Boca
+Copyright (C) 2008 Roland Stamm
+Copyright (C) 2008 Simon Ibbotson
+Copyright (C) 2008 Yee Man Chan
+Copyright (C) 2008, 2009 Andrea Odetti
+Copyright (C) 2008, 2009 Andreas Gaida
+Copyright (C) 2008, 2009, 2010, 2011, 2012, 2014 Master IMAFA - Polytech&#x27;Nice Sophia - Université de Nice Sophia Antipolis
+Copyright (C) 2008, 2009, 2012, 2014 Ralph Schreyer
+Copyright (C) 2008, 2009, 2014, 2015, 2016 Jose Aparicio
+Copyright (C) 2008, 2011 Charles Chongseok Hyun
+
+Copyright (C) 2009 Bernd Engelmann
+Copyright (C) 2009 Bojan Nikolic
+Copyright (C) 2009 Frédéric Degraeve
+Copyright (C) 2009 Nathan Abbott
+Copyright (C) 2009 Sun Xiuxin
+Copyright (C) 2009 Sylvain Bertrand
+Copyright (C) 2009, 2010 Dimitri Reiswich
+Copyright (C) 2009, 2010, 2012 Liquidnet Holdings, Inc.
+Copyright (C) 2009, 2024 Dirk Eddelbuettel
+
+Copyright (C) 2010 Adrian O&#x27; Neill
+Copyright (C) 2010 Alessandro Roveda
+Copyright (C) 2010 DeriveXperts SAS
+Copyright (C) 2010 Hachemi Benyahia
+Copyright (C) 2010 Kakhkhor Abdijalilov
+Copyright (C) 2010 Manas Bhatt
+Copyright (C) 2010 Michael Heckl
+Copyright (C) 2010 Robert Philipp
+Copyright (C) 2010 Slava Mazur
+Copyright (C) 2010 SunTrust Bank
+Copyright (C) 2010, 2011, 2012, 2013, 2023 Andre Miemiec
+Copyright (C) 2010, 2014 Cavit Hafizoglu
+
+Copyright (C) 2011, 2013, 2014 Fabien Le Floc&#x27;h
+
+Copyright (C) 2012 Mateusz Kapturski
+Copyright (C) 2012 Samuel Tebege
+Copyright (C) 2012 Simon Shakeshaft
+Copyright (C) 2012 Édouard Tallent
+Copyright (C) 2012, 2013 Grzegorz Andruszkiewicz
+Copyright (C) 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2023, 2024, 2025 Peter Caspers
+
+Copyright (C) 2013 BGC Partners L.P.
+Copyright (C) 2013 Chris Higgs
+Copyright (C) 2013 Yue Tian
+Copyright (C) 2013, 2014, 2015 Cheng Li
+
+Copyright (C) 2014 Michal Kaut
+Copyright (C) 2014, 2015 Bernd Lewerenz
+Copyright (C) 2014, 2015 Johannes Göttker-Schnetmann
+Copyright (C) 2014, 2015 Thema Consulting SA
+Copyright (C) 2014, 2015, 2016 Michael von den Driesch
+Copyright (C) 2014, 2015, 2016 Paolo Mazzocchi
+Copyright (C) 2014, 2017, 2024 Francois Botha
+
+Copyright (C) 2015 CompatibL
+Copyright (C) 2015 Dmitri Nesteruk
+Copyright (C) 2015 Maddalena Zanzi
+Copyright (C) 2015 Riccardo Barone
+Copyright (C) 2015, 2016 Andres Hernandez
+
+Copyright (C) 2016 Nicholas Bertocchi
+Copyright (C) 2016 Stefano Fondi
+Copyright (C) 2016, 2017 Fabrice Lecuyer
+Copyright (C) 2016, 2018, 2019, 2020, 2022 Quaternion Risk Management Ltd
+Copyright (C) 2016, 2019, 2020 Eisuke Tani
+
+Copyright (C) 2017 BN Algorithms Ltd
+Copyright (C) 2017 Joseph Jeisman
+Copyright (C) 2017 Paul Giltinan
+Copyright (C) 2017 Werner Kuerzinger
+Copyright (C) 2017, 2022 Oleg Kulkov
+
+Copyright (C) 2018 Alexey Indiryakov
+Copyright (C) 2018 Jose Garcia
+Copyright (C) 2018 Matthias Groncki
+Copyright (C) 2018 Matthias Lungwitz
+Copyright (C) 2018 Roy Zywina
+Copyright (C) 2018 Sebastian Schlenkrich
+Copyright (C) 2018 Tom Anderson
+
+Copyright (C) 2019 Aprexo Limited
+Copyright (C) 2019 SoftSolutions! S.r.l.
+Copyright (C) 2019 Wojciech Ślusarski
+
+Copyright (C) 2020 Kline s.r.l.
+Copyright (C) 2020 Leonardo Arcari
+Copyright (C) 2020 Piotr Siejda
+Copyright (C) 2020, 2021 Jack Gillett
+Copyright (C) 2020, 2021 Lew Wei Hao
+Copyright (C) 2020, 2021, 2022, 2023, 2024 Skandinaviska Enskilda Banken AB (publ)
+Copyright (C) 2020, 2021, 2022, 2023, 2025 Marcin Rybacki
+
+Copyright (C) 2021 Anubhav Pandey
+Copyright (C) 2021 Magnus Mencke
+Copyright (C) 2021, 2022, 2023, 2024 Ralf Konrad Eckel
+
+Copyright (C) 2022, 2023 Ignacio Anguita
+Copyright (C) 2022, 2023 Jonghee Lee
+
+Copyright (C) 2023 Aditya Narayan Das
+Copyright (C) 2023 Andrea Pellegatta
+Copyright (C) 2023 Jonathan Sweemer
+Copyright (C) 2023 Nathaniel Brough
+Copyright (C) 2023 Paul Xi Cao
+
+Copyright (C) 2024 Jacques du Toit
+Copyright (C) 2024 Jongbong An
+
+Copyright (C) 2025 AcadiaSoft Inc.
+Copyright (C) 2025 Hiroto Ogawa
+Copyright (C) 2025 Kareem Fareed
+Copyright (C) 2025 Shubham Gaur
+Copyright (C) 2025 Sotirios Papathanasopoulos
+Copyright (C) 2025 Uzair Beg
+Copyright (C) 2025 William Day
+Copyright (C) 2025, 2026 Eugene Toder
+Copyright (C) 2025, 2026 Paolo D&#x27;Elia
+
+Copyright (C) 2026 Aaditya Panikath
+Copyright (C) 2026 Abhay Chaudhary
+Copyright (C) 2026 Ada Logics Ltd
+Copyright (C) 2026 Chirag Desai
+Copyright (C) 2026 Colin Alberts
+Copyright (C) 2026 David Korczynski
+Copyright (C) 2026 Jogi Sidhu
+Copyright (C) 2026 Junjie Guo
+Copyright (C) 2026 Kyrylo Protsenko
+Copyright (C) 2026 LW Osterbrink
+Copyright (C) 2026 Lawrenz Law
+Copyright (C) 2026 Mahimn Patel
+Copyright (C) 2026 Pratyush Patel
+Copyright (C) 2026 Richard Amaya
+Copyright (C) 2026 Sergio Araujo
+Copyright (C) 2026 SoftSolution srl
+Copyright (C) 2026 Stephen Dacek
+Copyright (C) 2026 Yassine Idyiahia
+Copyright (C) 2026 Zain Mughal
+
+QuantLib includes code taken from Peter Jäckel&#x27;s book &quot;Monte Carlo
+Methods in Finance&quot;.
+
+QuantLib includes software developed by the University of Chicago,
+as Operator of Argonne National Laboratory.
+
+QuantLib includes a set of numbers provided by Stephen Joe and Frances
+Kuo under a BSD-style license.
+
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+    Redistributions of source code must retain the above copyright notice,
+    this list of conditions and the following disclaimer.
+
+    Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+
+    Neither the names of the copyright holders nor the names of the QuantLib
+    Group and its contributors may be used to endorse or promote products
+    derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
+CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDERS OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED
+AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+</pre>
+      </details>
+    </main>
+    <script type="application/json" id="data">
+      [{"days":[13,41,75,165,256,345,524,703],"forward":[4473.854922202,4485.72083011,4499.587735032,4540.453396023,4582.103200988,4626.323492046,4722.761647698,4826.939521828],"discount":[0.998729301173,0.99608740027,0.993017641419,0.984080137,0.975135173524,0.965814432925,0.946092632513,0.925673499698],"theta":[0.004643760896073543,0.011543467275022756,0.017962541670488053,0.03381639637170848,0.049447646164798645,0.06358294962097212,0.0913601846842226,0.12345022599999986],"rho":-0.437548362535274,"eta":0.8976433586499929,"gamma":0.4871153448354998,"metrics":{"ssvi":0.7624851524683158,"flat":4.383585038717359,"linear":0.6031402631348368},"quotes":[[0,-0.2744750040541682,3400.0,0.6625,false,0.6449585563716398],[0,-0.2173165902142196,3600.0,0.6007,false,0.5931061138243762],[0,-0.16324936894394385,3800.0,0.5084,true,0.5401649702607901],[0,-0.11195607455639331,4000.0,0.4541,false,0.48593111462140465],[0,-0.06316591038696133,4200.0,0.406,false,0.43089875394399824],[0,-0.016645894752068364,4400.0,0.3726,false,0.3781906887203835],[0,0.005826961099990167,4500.0,0.355,true,0.3555910483726807],[0,0.027805867818765456,4600.0,0.3428,false,0.3382635543380356],[0,0.07036548223756127,4800.0,0.3302,false,0.3246920777684218],[0,0.11118747675781648,5000.0,0.3343,false,0.3323253178888897],[0,0.15040818991109786,5200.0,0.346,true,0.3484647124802986],[0,0.1881485178939448,5400.0,0.3857,false,0.36691570783399236],[0,0.22451616206481972,5600.0,0.3976,false,0.38548306971154794],[1,-0.27712377117743414,3400.0,0.4875,false,0.4920538721722646],[1,-0.2199653573374855,3600.0,0.4543,false,0.458801201899609],[1,-0.1658981360672097,3800.0,0.4221,true,0.42567521970227346],[1,-0.11460484167965929,4000.0,0.3869,false,0.39286826341747927],[1,-0.06581467751022725,4200.0,0.3607,false,0.36101806997732333],[1,-0.019294661875334376,4400.0,0.3396,false,0.3316814170168744],[1,0.003178193976724172,4500.0,0.3277,true,0.31883760788449306],[1,0.02515710069549937,4600.0,0.3209,false,0.307849301771856],[1,0.06771671511429543,4800.0,0.3062,false,0.2930798913680247],[1,0.10853870963455048,5000.0,0.2959,false,0.28827565289676665],[1,0.14775942278783188,5200.0,0.2845,true,0.2907892825023991],[1,0.18549975077067885,5400.0,0.286,false,0.29737986033335634],[1,0.2218673949415536,5600.0,0.286,false,0.30591311161816725],[2,-0.2802103465199661,3400.0,0.4204,false,0.4260252249632634],[2,-0.22305193268001747,3600.0,0.3967,false,0.40028692203202093],[2,-0.16898471140974164,3800.0,0.3718,true,0.37497721132858297],[2,-0.1176914170221912,4000.0,0.3492,false,0.3503003474842908],[2,-0.06890125285275915,4200.0,0.333,false,0.3267317098465874],[2,-0.02238123721786626,4400.0,0.3108,false,0.3051923489812168],[2,9.161863419223809e-05,4500.0,0.3012,true,0.2956275105431687],[2,0.0220705253529675,4600.0,0.2958,false,0.28715885384928846],[2,0.06463013977176346,4800.0,0.2799,false,0.2743076321094995],[2,0.10545213429201863,5000.0,0.2705,false,0.2674611518643966],[2,0.14467284744529996,5200.0,0.2624,true,0.2659041140096416],[2,0.18241317542814683,5400.0,0.2578,false,0.2680592291791227],[2,0.2187808195990217,5600.0,0.2607,false,0.272462300097333],[3,-0.289251442410186,3400.0,0.3667,false,0.3650805733630538],[3,-0.23209302857023742,3600.0,0.3511,false,0.34696655143737476],[3,-0.1780258072999617,3800.0,0.3327,true,0.3294612003541269],[3,-0.12673251291241108,4000.0,0.3149,false,0.31270259938531003],[3,-0.0779423487429791,4200.0,0.2999,false,0.29693507363823396],[3,-0.03142233310808628,4400.0,0.2781,false,0.28253497481572215],[3,-0.008949477256027648,4500.0,0.2781,true,0.2760013460790657],[3,0.013029429462747634,4600.0,0.274,false,0.2700044515237385],[3,0.055589043881543426,4800.0,0.2631,false,0.25988380515448134],[3,0.09641103840179863,5000.0,0.254,false,0.25256245114993287],[3,0.13563175155508,5200.0,0.2463,true,0.24808655603391255],[3,0.1733720795379269,5400.0,0.2399,false,0.24613248186089529],[3,0.2097397237088018,5600.0,0.2356,false,0.2461668799788529],[4,-0.2983826752869298,3400.0,0.3431,false,0.34117572721370926],[4,-0.24122426144698128,3600.0,0.3279,false,0.3264438754988324],[4,-0.18715704017670545,3800.0,0.3155,true,0.31233166822873687],[4,-0.13586374578915486,4000.0,0.2963,false,0.2989277285503043],[4,-0.08707358161972294,4200.0,0.2887,false,0.286374503966996],[4,-0.04055356598483002,4400.0,0.2788,false,0.2748720396329597],[4,-0.018080710132771523,4500.0,0.2781,true,0.2695911074105429],[4,0.003898196586003746,4600.0,0.2688,false,0.2646678997467138],[4,0.04645781100479972,4800.0,0.2573,false,0.25602168599082764],[4,0.08727980552505489,5000.0,0.2504,false,0.24914122658886118],[4,0.12650051867833603,5200.0,0.2425,true,0.24411155631695058],[4,0.1642408466611831,5400.0,0.2357,false,0.24085818396410014],[4,0.200608490832058,5600.0,0.2297,false,0.23917018821010985],[5,-0.3079870588485611,3400.0,0.3267,false,0.32630378351891054],[5,-0.2508286450086125,3600.0,0.3154,false,0.313575318134312],[5,-0.1967614237383368,3800.0,0.3027,true,0.3014390075125449],[5,-0.14546812935078626,4000.0,0.2926,false,0.2899526959479791],[5,-0.09667796518135417,4200.0,0.2811,false,0.2792066479068389],[5,-0.05015794954646133,4400.0,0.2722,false,0.2693228431072484],[5,-0.027685093694402804,4500.0,0.2661,true,0.2647494229038052],[5,-0.005706186975627514,4600.0,0.2627,false,0.2604474204885845],[5,0.0368534274431684,4800.0,0.2533,false,0.2527323478140452],[5,0.07767542196342361,5000.0,0.2464,false,0.24630571976762067],[5,0.11689613511670478,5200.0,0.2385,true,0.24123773873322513],[5,0.1546364630995519,5400.0,0.2327,false,0.23751681089831075],[5,0.19100410727042663,5600.0,0.2268,false,0.23504850232663205],[6,-0.328618291725364,3400.0,0.3121,false,0.3095578669213451],[6,-0.2714598778854155,3600.0,0.2984,false,0.2992602401653416],[6,-0.21739265661513976,3800.0,0.2919,true,0.2894904987876556],[6,-0.16609936222758917,4000.0,0.2819,false,0.28027169112738703],[6,-0.1173091980581572,4200.0,0.2751,false,0.2716420161590885],[6,-0.07078918242326429,4400.0,0.2661,false,0.2636528882419158],[6,-0.04831632657120578,4500.0,0.2661,true,0.2599172880435485],[6,-0.026337419852430502,4600.0,0.258,false,0.25636496902765965],[6,0.01622219456636538,4800.0,0.2504,false,0.24984146809424507],[6,0.057044189086620574,5000.0,0.2448,false,0.24413873472470982],[6,0.09626490223990192,5200.0,0.2373,true,0.23929546171630733],[6,0.13400523022274882,5400.0,0.2312,false,0.23532319039297825],[6,0.17037287439362372,5600.0,0.2241,false,0.23220122821419337],[7,-0.35043719583501093,3400.0,0.3121,false,0.30517267233524137],[7,-0.29327878199506235,3600.0,0.2921,false,0.296358504406381],[7,-0.2392115607247866,3800.0,0.2889,true,0.2880214930377662],[7,-0.187918266337236,4000.0,0.28,false,0.28016586646704633],[7,-0.139128102167804,4200.0,0.2775,false,0.27280438377498234],[7,-0.09260808653291118,4400.0,0.2686,false,0.26595666806494705],[7,-0.07013523068085253,4500.0,0.2681,true,0.26273293865548425],[7,-0.04815632396207737,4600.0,0.262,false,0.259646936921691],[7,-0.005596709543281463,4800.0,0.2544,false,0.253900982576414],[7,0.03522528497697364,5000.0,0.2462,false,0.24874245133500775],[7,0.07444599813025503,5200.0,0.2422,true,0.2441887568194851],[7,0.11218632611310213,5400.0,0.2351,false,0.24024725309356498],[7,0.14855397028397685,5600.0,0.232,false,0.23691244595954497]],"hold":24,"density":0.2813659422891178,"calendar":0.001442212875361698,"domain":[-0.2744750040541682,0.14855397028397685],"name":"DAX index","source":"Historical benchmark \u00b7 5 July 2002"},{"days":[30,60,90,180,270,365],"forward":[1.0761492440073224,1.0772997166302622,1.0784514191822878,1.081913919568643,1.0853875367366277,1.0890662324117948],"discount":[0.9979473151245032,0.9958988437642043,0.9938545772700847,0.9877469207606989,0.9816767983824524,0.9753099120283326],"theta":[0.000741006644483239,0.0014738002367680311,0.0021913604747010864,0.004327125389560994,0.006464684052889427,0.008725581639927038],"rho":-0.14309045601510179,"eta":1.072573761463243,"gamma":0.3989037292732653,"metrics":{"ssvi":0.0795210031348674,"flat":0.5951655780509427,"linear":0.050369233100673885},"quotes":[[0,-0.10500000000000001,0.9688835543424632,0.12396979932517328,false,0.1281318885409033],[0,-0.08749999999999994,0.9859882460723339,0.12128263278787935,false,0.12191804301177782],[0,-0.06999999999999995,1.0033949044088857,0.11734219871446769,true,0.11561662968731853],[0,-0.052499999999999915,1.0211088602772818,0.11173394755891021,false,0.10936010626587497],[0,-0.03500000000000013,1.039135538714956,0.1047750127739299,false,0.10342633669405775],[0,-0.017499999999999953,1.0574804605330737,0.09823284306384301,false,0.09834771407719982],[0,0.0,1.0761492440073224,0.09405052211856181,true,0.09495041253840207],[0,0.017499999999999894,1.095147606598553,0.09291813467860603,false,0.0939984547897307],[0,0.035000000000000024,1.1144813667037978,0.09488040212581586,false,0.0955135583796458],[0,0.052500000000000054,1.134156445438198,0.09944121970282471,false,0.09878726594648851],[0,0.07000000000000006,1.1541788684483933,0.10492038079084127,true,0.1030403386440955],[0,0.08750000000000006,1.1745547677579227,0.1096849986064088,false,0.10775410258060261],[0,0.10499999999999995,1.1952903836452038,0.11332696402353538,false,0.11264188049911611],[1,-0.10500000000000001,0.9699193530574601,0.1184275049552154,false,0.1188118831969229],[1,-0.08749999999999994,0.9870423308007892,0.11494011163548883,false,0.11403142155333798],[1,-0.07000000000000008,1.0044675979724857,0.1105858937587131,true,0.10929722149370781],[1,-0.052500000000000026,1.0222004911968146,0.1056209747033617,false,0.10473514139626385],[1,-0.03500000000000013,1.0402464413109227,0.1007188578690689,false,0.10055464208562732],[1,-0.017499999999999953,1.058610975028077,0.09668386105846918,false,0.09707312484885693],[1,0.0,1.0772997166302622,0.09402523356583004,true,0.09468694792317219],[1,0.017499999999999894,1.0963183896906623,0.09290190310144675,false,0.09372577439245809],[1,0.035000000000000024,1.1156728188265488,0.09333519741586639,false,0.09425092692450879],[1,0.052500000000000054,1.1353689314831157,0.09529054640210363,false,0.09602094027447254],[1,0.07000000000000006,1.1554127597488055,0.09850803559491406,true,0.09866504946286009],[1,0.08750000000000006,1.1758104422026836,0.10236648585528774,false,0.10185202189569685],[1,0.10499999999999995,1.1965682257944268,0.10615379602989186,false,0.10534650623193664],[2,-0.10500000000000001,0.9709562591077738,0.11452620455843744,false,0.11410054323227678],[2,-0.08749999999999994,0.9880975424134835,0.11095982842424736,false,0.1100634104884564],[2,-0.06999999999999995,1.0055414383143644,0.10695256194092224,true,0.10612055842589081],[2,-0.052500000000000144,1.023293289139875,0.10284169083446394,false,0.1023810718297329],[2,-0.03500000000000013,1.0413585315330762,0.09908184672453037,false,0.099007686700334],[2,-0.017499999999999953,1.0597426981156461,0.09606499204352704,false,0.09622114566003055],[2,0.0,1.0784514191822878,0.09400565065933418,true,0.09427186296768963],[2,0.017499999999999894,1.0974904244250523,0.0929718889025847,false,0.09336033385680066],[2,0.035000000000000024,1.1168655446881013,0.09297520915252419,false,0.09354071681653145],[2,0.052500000000000054,1.1365827137534479,0.09401254421048197,false,0.0946948245920812],[2,0.07000000000000006,1.1566479701582242,0.09602175722728154,true,0.09660288749615914],[2,0.08750000000000006,1.1770674590440313,0.09879169800270468,false,0.09903641579311796],[2,0.10499999999999995,1.1978474340389353,0.10194970836388417,false,0.10180942229388742],[3,-0.10500000000000001,0.9740736331150738,0.10791290189622514,false,0.1076538100831737],[3,-0.08749999999999994,0.9912699506105604,0.10498881181042853,false,0.10470698475607251],[3,-0.07000000000000008,1.0087698522760238,0.10211624776032731,true,0.10189162884752118],[3,-0.052500000000000026,1.0265786975931255,0.09946062459185281,false,0.09928088111037503],[3,-0.03500000000000002,1.0447019406599347,0.0971618079954979,false,0.09696806357335014],[3,-0.017499999999999842,1.0631451318612892,0.09531286317968687,false,0.09506198545835536],[3,0.0,1.081913919568643,0.09396087894526008,true,0.09367202734333123],[3,0.017499999999999894,1.1010140518699252,0.09312257278900356,false,0.09288289224319411],[3,0.035000000000000024,1.120451378329937,0.09280187496860055,false,0.09272854914232147],[3,0.052500000000000054,1.1402318517818253,0.09300021144015043,false,0.0931813335414771],[3,0.07000000000000006,1.160361530150186,0.09371538064998351,true,0.09416382068346144],[3,0.08750000000000006,1.1808465783063493,0.09492900922749381,false,0.0955743293066173],[3,0.10499999999999995,1.2016932699564207,0.09658795043411819,false,0.09731066019581441],[4,-0.10500000000000001,0.9772010158334872,0.10466168758338458,false,0.10480252825919073],[4,-0.08749999999999994,0.9944525442127585,0.10231394156628058,false,0.10238676583225734],[4,-0.06999999999999995,1.012008631456172,0.10010300696975814,true,0.10010365933994184],[4,-0.052500000000000144,1.0298746542526613,0.09810914913451757,false,0.09800662499706535],[4,-0.03500000000000013,1.048056084211346,0.09639273367118609,false,0.09615891881342105],[4,-0.017499999999999953,1.066558489537254,0.0949918499491654,false,0.09462945350857753],[4,0.0,1.0853875367366277,0.09392599161424903,true,0.09348419710590505],[4,0.017499999999999894,1.1045489923523368,0.09320272659287139,false,0.09277399271293726],[4,0.035000000000000024,1.124048724729927,0.09282417946258335,false,0.09252274427862682],[4,0.052500000000000054,1.1438927058148445,0.0927912066163455,false,0.09272158789442925],[4,0.07000000000000006,1.1640870129813947,0.09310422341086122,true,0.09333219974213532],[4,0.08750000000000006,1.1846378308939824,0.09376040134457479,false,0.09429715847523307],[4,0.10499999999999995,1.205551453401215,0.09474777033448557,false,0.09555202704124593],[5,-0.10500000000000001,0.9805130357609722,0.10265403659520353,false,0.10305780960831666],[5,-0.08749999999999994,0.9978230346134072,0.10071713643510719,false,0.10098720073621183],[5,-0.06999999999999995,1.0154386245690126,0.09892490508584616,true,0.09904334708187185],[5,-0.052500000000000026,1.033365200539893,0.09732091071046713,false,0.09726712028786996],[5,-0.03500000000000002,1.0516082526800508,0.09593643126597645,false,0.09570467620521277],[5,-0.017499999999999842,1.0701733680667884,0.09479095072655194,false,0.094404263940942],[5,0.0,1.0890662324117948,0.09389467501898918,true,0.09341082185660844],[5,0.017499999999999894,1.1082926318024393,0.09325185309237008,false,0.09275905235168543],[5,0.035000000000000024,1.1278584544738057,0.09286383442443137,false,0.09246692777789031],[5,0.052500000000000054,1.1477696926120105,0.0927311605028426,false,0.09253215924946918],[5,0.07000000000000006,1.168032444189356,0.09285431877696582,true,0.09293318398730865],[5,0.08750000000000006,1.1886529148318834,0.09323301320911882,false,0.09363411933664202],[5,0.10499999999999995,1.209637419719893,0.0938640099744398,false,0.09459148016342016]],"hold":18,"density":0.274857301200957,"calendar":0.000128874183338977,"domain":[-0.10500000000000001,0.10499999999999995],"name":"FX pair","source":"Synthetic \u00b7 two-component FX smile"},{"days":[30,60,90,180,270,365],"forward":[77.81071863899608,79.10628870981553,79.50592332298805,75.18578756215511,70.52887930174391,74.0],"discount":[0.9967177272404354,0.993446227795339,0.9901854663037541,0.980467257679183,0.9708444287406248,0.9607894391523232],"theta":[0.009630091953963096,0.01936148508917478,0.029093617885586596,0.05858239347652401,0.08835567160102145,0.11995779911254542],"rho":0.21342184760528457,"eta":0.8377218061751577,"gamma":0.49999999999999994,"metrics":{"ssvi":0.140649827585989,"flat":2.624584685547882,"linear":0.16444047294294514},"quotes":[[0,-0.2700000000000001,59.39910704862398,0.4101258401213671,false,0.40564876254614574],[0,-0.22499999999999998,62.13312082656093,0.3884208517740548,false,0.38659218658566646],[0,-0.18000000000000002,64.99297540765726,0.36628386093634707,true,0.3680651957999431],[0,-0.135,67.98446297477159,0.34814190055941957,false,0.351288692945307],[0,-0.09,71.11364231254373,0.33783113685976013,false,0.33872890664911637],[0,-0.04499999999999994,74.38685107850411,0.3364389868417042,false,0.3344925760725118],[0,0.0,77.81071863899608,0.3438252155393437,true,0.34229536773555336],[0,0.045,81.39217949590838,0.3601130388150277,false,0.36110626329340856],[0,0.09000000000000005,85.1384873314112,0.38474081244771063,false,0.3861709605424584],[0,0.13500000000000006,89.05722969914147,0.4145004417860911,false,0.41356850079541324],[0,0.18,93.15634339159197,0.4442261444596297,true,0.44129583925905963],[0,0.22500000000000006,97.4441305148285,0.4701204766054492,false,0.46850482912542457],[0,0.26999999999999996,101.92927530309174,0.4911168485603418,false,0.49487768052572373],[1,-0.2700000000000001,60.3881186741641,0.37220057759111774,false,0.3728654484864366],[1,-0.22499999999999998,63.1676545406495,0.3577761893500956,false,0.36044473619774675],[1,-0.18000000000000002,66.07512649460874,0.3464211777393184,true,0.3493535366397873],[1,-0.13500000000000015,69.11642316035334,0.33923105451369007,false,0.34063730682866705],[1,-0.09,72.29770420296968,0.3365296391151871,false,0.3357794582381936],[1,-0.04499999999999994,75.62541280374583,0.3382572299873707,false,0.3363684221002682],[1,0.0,79.10628870981553,0.3443783912723449,true,0.34319435838284584],[1,0.045,82.74738188444944,0.35496862601045465,false,0.3555461842906797],[1,0.09000000000000005,86.55606678563998,0.3699598755434724,false,0.3717161148955973],[1,0.13500000000000006,90.54005730189897,0.3887051163449607,false,0.390025302633167],[1,0.18,94.70742237551796,0.4097500274700982,true,0.40930094113601867],[1,0.22500000000000006,99.066602344934,0.4311807135287766,false,0.4288460468362894],[1,0.26999999999999996,103.62642603929919,0.4513371122206685,false,0.4482779054218104],[2,-0.2700000000000001,60.69319154308724,0.35698098674452466,false,0.3592442939061989],[2,-0.22499999999999998,63.486769260845385,0.34770326271191326,false,0.35026947895557714],[2,-0.17999999999999988,66.40892938244062,0.3411749457742497,true,0.3428030893535639],[2,-0.135,69.46559028074347,0.3376321450598181,false,0.3376123347307686],[2,-0.09,72.66294273866185,0.33707786452407157,false,0.335587027856648],[2,-0.04499999999999994,76.00746248759211,0.33946174244988336,false,0.33747448111646855],[2,0.0,79.50592332298805,0.34478453024083483,true,0.3434978655641126],[2,0.045,83.16541082361174,0.3530925635306654,false,0.35318694331275235],[2,0.09000000000000005,86.99333670225184,0.3643724602927287,false,0.3656243297008826],[2,0.13500000000000006,90.99745381697493,0.3783857375458764,false,0.3798482055718393],[2,0.18,95.18587187331258,0.3945357743504034,true,0.3950915454584551],[2,0.22500000000000006,99.5670738491865,0.41188838859759397,false,0.41082514587074964],[2,0.26999999999999996,104.14993317583772,0.4293811447581703,false,0.4267111111822352],[3,-0.2700000000000001,57.39528849051603,0.3434899510946625,false,0.34509431347056163],[3,-0.22499999999999998,60.0370707885779,0.3401181212300221,false,0.34088590600360197],[3,-0.18000000000000002,62.800448672164286,0.33825528497456225,true,0.3380041654128221],[3,-0.1349999999999999,65.69101892585124,0.33788874017963555,false,0.3367524602890337],[3,-0.09000000000000012,68.71463594223118,0.33899946077552745,false,0.33738377688466703],[3,-0.044999999999999825,71.8774235790587,0.34158067641176737,false,0.3400316856640152],[3,0.0,75.18578756215511,0.3456421754569349,true,0.3446622631805363],[3,0.045,78.64642845919253,0.3512009306643537,false,0.3510783326068231],[3,0.09000000000000005,82.26635525063318,0.3582597680274501,false,0.358974947989521],[3,0.13500000000000006,86.05289952531008,0.36677769076112554,false,0.36801277336938704],[3,0.18,90.01373032939993,0.3766392558102276,true,0.3778754090257865],[3,0.22500000000000006,94.1568696988626,0.38763450843259223,false,0.3882984090666572],[3,0.26999999999999996,98.49070890680514,0.3994612286811402,false,0.399075589717577],[4,-0.2700000000000001,53.84030021751022,0.3405370639874436,false,0.34118668450737344],[4,-0.22499999999999998,56.31845401336504,0.3390082173904906,false,0.33896260707762604],[4,-0.18000000000000002,58.91067192496772,0.33848079304931766,true,0.33779065489943033],[4,-0.135,61.62220407945853,0.3389440262443869,false,0.33780867588656044],[4,-0.09,64.4585422560942,0.34039099258970645,false,0.3391103549757922],[4,-0.04499999999999994,67.42543100897782,0.34282207252907504,false,0.3417245351286626],[4,0.0,70.52887930174391,0.34624419902082737,true,0.34560639212181093],[4,0.045,73.7751726777634,0.3506661786335675,false,0.35064495120240713],[4,0.09000000000000005,77.1708859905169,0.35609056430367775,false,0.35668386042083194],[4,0.13500000000000006,80.72289671991997,0.36250298115632434,false,0.3635469337342932],[4,0.18,84.43839890157027,0.36986058230359686,true,0.37106020670730416],[4,0.22500000000000006,88.3249176971281,0.37808223887935827,false,0.3790663460842312],[4,0.26999999999999996,92.39032463534046,0.38704359942393546,false,0.387431396327492],[5,-0.2700000000000001,56.49008258092713,0.3397269760470425,false,0.3398258442036966],[5,-0.22499999999999998,59.090200188193904,0.33906360447134676,false,0.3386858626655197],[5,-0.18000000000000002,61.809995644434125,0.339137010433359,true,0.33837953563218737],[5,-0.1349999999999999,64.65497746491455,0.3399414529357798,false,0.33897399562857305],[5,-0.09,67.63090771007089,0.34147459199768393,false,0.34050644942592645],[5,-0.04500000000000006,70.74381365564939,0.34373814901707783,false,0.3429773620190141],[5,0.0,74.0,0.3467368970398151,true,0.3463492444232345],[5,0.045,77.40606163324506,0.3504761009756145,false,0.35055162182194854],[5,0.09000000000000005,80.96889699418557,0.35495759120448234,false,0.3554906071650076],[5,0.13500000000000006,84.69572204199727,0.3601747933476872,false,0.36106021285019135],[5,0.18,88.59408487101395,0.366107272634359,true,0.3671526542607139],[5,0.22500000000000006,92.67188099819796,0.3727156402133202,false,0.3736660013132374],[5,0.26999999999999996,96.9373693542603,0.3799378957876849,false,0.38050878510500996]],"hold":18,"density":0.29946459970827227,"calendar":0.0016567585992600387,"domain":[-0.2700000000000001,0.26999999999999996],"name":"Commodity future","source":"Synthetic \u00b7 upside-skewed futures curve"}]
+    </script>
+    <script>
+      "use strict";
+const models = JSON.parse(document.getElementById("data").textContent);
+const el = (id) => document.getElementById(id);
+const fmt = (x, n = 2) =>
+  Number(x).toLocaleString("en-GB", {
+    minimumFractionDigits: n,
+    maximumFractionDigits: n,
+  });
+const options = (field, items) => {
+  field.replaceChildren();
+  items.forEach((v, i) => field.add(new Option(v, String(i))));
+};
+let m = models[0],
+  expiry = 2,
+  az = -2.5,
+  elev = 0.49,
+  picks = [],
+  drag = null,
+  risk = false;
+const tAt = (i) => m.days[i] / 365;
+function variance(k, theta) {
+  const phi = m.eta / (theta ** m.gamma * (1 + theta) ** (1 - m.gamma));
+  const a = phi * k;
+  return (
+    0.5 *
+    theta *
+    (1 + m.rho * a + Math.hypot(a + m.rho, Math.sqrt(1 - m.rho * m.rho)))
+  );
+}
+const ivAt = (k, i) => Math.sqrt(variance(k, m.theta[i]) / tAt(i));
+const strikeFormat = (v) => fmt(v, v < 5 ? 4 : 2);
+const chosenK = () =>
+  m.domain[0] +
+  ((m.domain[1] - m.domain[0]) * Number(el("moneyness").value)) / 100;
+function between(days) {
+  const ix = m.days.findIndex((t) => t >= days);
+  if (ix <= 0) return ix < 0 ? m.theta.at(-1) : m.theta[0];
+  const u = (days - m.days[ix - 1]) / (m.days[ix] - m.days[ix - 1]);
+  return m.theta[ix - 1] * (1 - u) + m.theta[ix] * u;
+}
+function pigment(n) {
+  const stops = [
+    [77, 112, 206],
+    [82, 186, 198],
+    [130, 219, 179],
+    [249, 193, 119],
+  ];
+  const s = Math.max(0, Math.min(2.999, n * 3)),
+    i = Math.floor(s);
+  return (
+    "rgb(" +
+    stops[i]
+      .map((c, j) => Math.round(c + (stops[i + 1][j] - c) * (s - i)))
+      .join(",") +
+    ")"
+  );
+}
+function mesh() {
+  const node = el("mesh"),
+    box = node.getBoundingClientRect();
+  if (!box.width || !box.height) return;
+  const W = box.width,
+    H = box.height,
+    dpr = devicePixelRatio || 1;
+  node.width = Math.round(W * dpr);
+  node.height = Math.round(H * dpr);
+  const c = node.getContext("2d");
+  c.scale(dpr, dpr);
+  const n = 28,
+    b = 22,
+    first = Math.sqrt(m.days[0]),
+    last = Math.sqrt(m.days.at(-1));
+  const key = (i, n) => m.domain[0] + ((m.domain[1] - m.domain[0]) * i) / n;
+  const ss = Array.from({ length: b + 1 }, (_, j) => {
+    const d = (first + ((last - first) * j) / b) ** 2,
+      theta = between(d);
+    return Array.from({ length: n + 1 }, (_, i) =>
+      Math.sqrt(variance(key(i, n), theta) / (d / 365)),
+    );
+  });
+  const vols = ss.flat(),
+    lo = Math.floor(Math.min(...vols) * 100) / 100,
+    hi = Math.max(lo + 0.01, Math.ceil(Math.max(...vols) * 100) / 100);
+  const project = (x, y, z) => {
+    const a = x * Math.cos(az) - y * Math.sin(az),
+      q = x * Math.sin(az) + y * Math.cos(az);
+    return [
+      a,
+      q * Math.sin(elev) + z * Math.cos(elev),
+      -q * Math.cos(elev) + z * Math.sin(elev),
+    ];
+  };
+  const limits = [];
+  for (const x of [-1, 1])
+    for (const y of [-0.78, 0.78])
+      for (const z of [0, 1.14]) limits.push(project(x, y, z));
+  const xmin = Math.min(...limits.map((p) => p[0])),
+    xmax = Math.max(...limits.map((p) => p[0]));
+  const ymin = Math.min(...limits.map((p) => p[1])),
+    ymax = Math.max(...limits.map((p) => p[1]));
+  const left = W < 500 ? 38 : 56,
+    top = 13,
+    sx = (W - left - 42) / (xmax - xmin),
+    sy = (H - top - 37) / (ymax - ymin);
+  function at(x, y, z) {
+    const [a, v, h] = project(x, y, z);
+    return [left + (a - xmin) * sx, top + (ymax - v) * sy, h];
+  }
+  const height = (vol) => (1.14 * (vol - lo)) / (hi - lo);
+  const yAt = (i) =>
+    -0.78 + (1.56 * (Math.sqrt(m.days[i]) - first)) / (last - first);
+  function line(points, color, width = 1) {
+    c.beginPath();
+    points.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])));
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.stroke();
+  }
+  function text(p, s, dx = 0, dy = 0) {
+    c.fillStyle = "#bfd0d2";
+    c.font = "10px Consolas, monospace";
+    c.textAlign = "center";
+    c.fillText(s, p[0] + dx, p[1] + dy);
+  }
+  for (let i = 0; i <= 6; i++) {
+    const x = -1 + (2 * i) / 6;
+    line([at(x, -0.78, 0), at(x, 0.78, 0)], "#42545e");
+  }
+  for (let i = 0; i <= 4; i++) {
+    const y = -0.78 + (1.56 * i) / 4;
+    line([at(-1, y, 0), at(1, y, 0)], "#42545e");
+  }
+  const axisCorner = [
+    [-1, -0.78],
+    [-1, 0.78],
+    [1, -0.78],
+    [1, 0.78],
+  ].sort((a, b) => at(...a, 0)[0] - at(...b, 0)[0])[0];
+  const axis = (z) => at(axisCorner[0], axisCorner[1], z);
+  line([axis(0), axis(1.14)], "#71858e");
+  for (const z of [0, 0.57, 1.14]) {
+    const v = axis(z);
+    line([[v[0] - 3, v[1]], v], "#a4b9bf");
+    text(v, fmt(100 * (lo + ((hi - lo) * z) / 1.14), 0) + "%", -17, 3);
+  }
+  const grid = ss.map((row, j) =>
+    row.map((v, i) => at(-1 + (2 * i) / n, -0.78 + (1.56 * j) / b, height(v))),
+  );
+  const tiles = [];
+  for (let j = 0; j < b; j++)
+    for (let i = 0; i < n; i++) {
+      const pts = [
+        grid[j][i],
+        grid[j][i + 1],
+        grid[j + 1][i + 1],
+        grid[j + 1][i],
+      ];
+      tiles.push({
+        pts,
+        z: pts.reduce((a, p) => a + p[2], 0) / 4,
+        v: (ss[j][i] + ss[j + 1][i + 1]) / 2,
+      });
+    }
+  for (const tile of tiles.sort((a, b) => a.z - b.z)) {
+    c.beginPath();
+    tile.pts.forEach((p, i) =>
+      i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]),
+    );
+    c.closePath();
+    c.fillStyle = pigment((tile.v - lo) / (hi - lo));
+    c.fill();
+    c.strokeStyle = "#183a446b";
+    c.lineWidth = 0.65;
+    c.stroke();
+  }
+  picks = [];
+  m.days.forEach((_, j) => {
+    const points = Array.from({ length: n + 1 }, (_, i) => {
+      const k = key(i, n),
+        p = at(-1 + (2 * i) / n, yAt(j), height(ivAt(k, j)));
+      picks.push({ p, j, i });
+      return p;
+    });
+    if (j === expiry) line(points, "#fff1c8", 2.5);
+  });
+  const u = Number(el("moneyness").value) / 100;
+  const active = at(-1 + 2 * u, yAt(expiry), height(ivAt(chosenK(), expiry)));
+  c.beginPath();
+  c.arc(active[0], active[1], 4, 0, Math.PI * 2);
+  c.fillStyle = "#14232d";
+  c.fill();
+  c.strokeStyle = "#fff";
+  c.lineWidth = 2;
+  c.stroke();
+  const frontY = Math.cos(az) >= 0 ? -0.78 : 0.78,
+    sideX = Math.sin(az) >= 0 ? -1 : 1;
+  for (const i of [0, n / 2, n])
+    text(
+      at(-1 + (2 * i) / n, frontY, 0),
+      Math.round(100 * Math.exp(key(i, n))) + "%",
+      0,
+      12,
+    );
+  text(at(0, frontY, 0), "Strike / forward", 0, 26);
+  for (const j of [0, Math.floor(m.days.length / 2), m.days.length - 1])
+    text(
+      at(sideX, yAt(j), 0),
+      m.days[j] + "d",
+      at(sideX, yAt(j), 0)[0] < W / 2 ? -14 : 14,
+      -3,
+    );
+  el("low").textContent = fmt(lo * 100, 0) + "% IV";
+  el("high").textContent = fmt(hi * 100, 0) + "%";
+}
+function pointer(e) {
+  const b = el("mesh").getBoundingClientRect();
+  return [e.clientX - b.left, e.clientY - b.top];
+}
+el("mesh").onpointerdown = (e) => {
+  const [x, y] = pointer(e);
+  drag = { x, y, az, elev, moved: false };
+  el("mesh").setPointerCapture(e.pointerId);
+};
+el("mesh").onpointermove = (e) => {
+  if (!drag) return;
+  const [x, y] = pointer(e),
+    dx = x - drag.x,
+    dy = y - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) {
+    drag.moved = true;
+    az = drag.az + dx * 0.008;
+    elev = Math.max(0.16, Math.min(1.03, drag.elev + dy * 0.005));
+    mesh();
+  }
+};
+el("mesh").onpointerup = (e) => {
+  if (drag && !drag.moved && picks.length) {
+    const [x, y] = pointer(e);
+    const nearest = picks.reduce((a, b) =>
+      Math.hypot(a.p[0] - x, a.p[1] - y) < Math.hypot(b.p[0] - x, b.p[1] - y)
+        ? a
+        : b,
+    );
+    expiry = nearest.j;
+    el("moneyness").value = Math.round((nearest.i / 28) * 100);
+    sync();
+  }
+  drag = null;
+};
+el("mesh").onpointercancel = () => {
+  drag = null;
+};
+el("mesh").onkeydown = (e) => {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
+    return;
+  e.preventDefault();
+  if (e.key === "ArrowLeft") az -= 0.13;
+  if (e.key === "ArrowRight") az += 0.13;
+  if (e.key === "ArrowUp") elev = Math.min(1.03, elev + 0.08);
+  if (e.key === "ArrowDown") elev = Math.max(0.16, elev - 0.08);
+  mesh();
+};
+el("reset").onclick = () => {
+  az = -2.5;
+  elev = 0.49;
+  mesh();
+};
+const svgText = (x, y, s, anchor = "middle") =>
+  '<text x="' +
+  x +
+  '" y="' +
+  y +
+  '" text-anchor="' +
+  anchor +
+  '">' +
+  s +
+  "</text>";
+const svgPath = (pts, color, width = 2) =>
+  '<path d="' +
+  pts
+    .map(([x, y], i) => (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2))
+    .join(" ") +
+  '" fill="none" stroke="' +
+  color +
+  '" stroke-width="' +
+  width +
+  '"/>';
+function smile() {
+  const quotes = m.quotes.filter((q) => q[0] === expiry),
+    left = quotes[0][1],
+    right = quotes.at(-1)[1];
+  const curve = Array.from({ length: 81 }, (_, i) => {
+    const k = left + ((right - left) * i) / 80;
+    return [k, ivAt(k, expiry)];
+  });
+  const all = [...quotes.map((q) => q[3]), ...curve.map((a) => a[1])];
+  const low = Math.floor(Math.min(...all) * 100 - 1) / 100,
+    high = Math.ceil(Math.max(...all) * 100 + 1) / 100;
+  const X = (k) => 36 + (341 * (k - left)) / (right - left),
+    Y = (v) => 174 - (151 * (v - low)) / (high - low);
+  let s = "";
+  for (const v of [low, (low + high) / 2, high])
+    s +=
+      '<path d="M36 ' +
+      Y(v) +
+      'H378" stroke="#394952" stroke-dasharray="3 4"/>' +
+      svgText(31, Y(v) + 4, fmt(100 * v, 0) + "%", "end");
+  s += svgPath(
+    curve.map(([k, v]) => [X(k), Y(v)]),
+    "#6cdac9",
+    2.5,
+  );
+  for (const [, k, , v, h] of quotes) {
+    const x = X(k),
+      y = Y(v);
+    s += h
+      ? '<path d="M' +
+        x +
+        " " +
+        (y - 5) +
+        'l5 5-5 5-5-5z" fill="#192732" stroke="#ffbf7e" stroke-width="2"/>'
+      : '<circle cx="' + x + '" cy="' + y + '" r="3" fill="#d9e3ed"/>';
+  }
+  for (const k of [left, (left + right) / 2, right])
+    s += svgText(X(k), 197, fmt(100 * Math.exp(k), 0) + "%");
+  const k = chosenK();
+  s +=
+    '<path d="M' + X(k) + ' 18V175" stroke="#98a6ac" stroke-dasharray="2 4"/>';
+  el("smile").innerHTML = s;
+  el("sliceTitle").textContent = m.days[expiry] + "-day smile";
+  el("strike").textContent = strikeFormat(Math.exp(k) * m.forward[expiry]);
+  el("iv").textContent = fmt(ivAt(k, expiry) * 100) + "%";
+  el("mLabel").textContent = fmt(100 * Math.exp(k), 1) + "% of forward";
+}
+function dl(id, rows) {
+  el(id).replaceChildren();
+  for (const [a, b] of rows) {
+    const div = document.createElement("div"),
+      dt = document.createElement("dt"),
+      dd = document.createElement("dd");
+    dt.textContent = a;
+    dd.textContent = b;
+    div.append(dt, dd);
+    el(id).append(div);
+  }
+}
+function scorecard() {
+  el("hold").textContent =
+    m.hold +
+    " of " +
+    m.quotes.length +
+    " marks withheld before fitting. Error in percentage points of implied volatility.";
+  el("metrics").innerHTML = [
+    ["Constrained SSVI", m.metrics.ssvi],
+    ["Linear variance by expiry", m.metrics.linear],
+    ["Flat IV by expiry", m.metrics.flat],
+  ]
+    .map(([k, v]) => "<tr><td>" + k + "</td><td>" + fmt(v, 3) + "</td></tr>")
+    .join("");
+  dl("diagnostics", [
+    ["Minimum density factor", fmt(m.density, 5)],
+    ["Minimum calendar step", m.calendar.toExponential(2)],
+    ["Grid sampled", "61 terms × 401 strikes"],
+  ]);
+}
+function cdf(x) {
+  const a = Math.abs(x),
+    t = 1 / (1 + 0.2316419 * a),
+    d = Math.exp((-a * a) / 2) / Math.sqrt(2 * Math.PI);
+  const tail =
+    d *
+    t *
+    (0.31938153 +
+      t *
+        (-0.356563782 +
+          t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return x >= 0 ? 1 - tail : tail;
+}
+function black(f, K, t, v, d, call) {
+  const s = v * Math.sqrt(t),
+    d1 = Math.log(f / K) / s + s / 2,
+    d2 = d1 - s;
+  return call
+    ? d * (f * cdf(d1) - K * cdf(d2))
+    : d * (K * cdf(-d2) - f * cdf(-d1));
+}
+function book(f, level, twist) {
+  const f0 = m.forward[expiry],
+    t = tAt(expiry),
+    d = m.discount[expiry];
+  const legs = {
+    straddle: [
+      [1, true, 1],
+      [1, false, 1],
+    ],
+    put: [
+      [1, false, 1],
+      [-1, false, 0.9],
+    ],
+    rr: [
+      [1, true, 1.1],
+      [-1, false, 0.9],
+    ],
+  }[el("structure").value];
+  return legs.reduce((sum, [qty, call, strikeRatio]) => {
+    const K = f0 * strikeRatio,
+      k = Math.log(K / f);
+    const vol = Math.max(
+      0.0005,
+      ivAt(k, expiry) + level / 100 + (twist / 100) * Math.tanh(k / 0.15),
+    );
+    return sum + qty * black(f, K, t, vol, d, call);
+  }, 0);
+}
+function riskView() {
+  const move = Number(el("move").value),
+    level = Number(el("level").value),
+    twist = Number(el("twist").value);
+  const f0 = m.forward[expiry],
+    h = f0 * 0.0001,
+    delta = (book(f0 + h, 0, 0) - book(f0 - h, 0, 0)) / (2 * h),
+    f = f0 * (1 + move / 100);
+  const v0 = book(f0, 0, 0),
+    vF = book(f, 0, 0),
+    vL = book(f, level, 0),
+    vS = book(f, level, twist);
+  const normal = 100 / f0,
+    hedge = -delta * (f - f0),
+    raw = (vS - v0) * normal,
+    total = raw + hedge * normal;
+  const signed = (x) => (x >= 0 ? "+" : "") + fmt(x, 3);
+  el("moveV").textContent = move + "%";
+  el("levelV").textContent = level + " vol pts";
+  el("twistV").textContent = twist + " vol pts";
+  el("rawPnl").textContent = signed(raw);
+  el("netPnl").textContent = signed(total);
+  el("legs").textContent =
+    {
+      straddle: "Buy one ATM call and one ATM put.",
+      put: "Buy the ATM put and sell the 90%-of-forward put.",
+      rr: "Buy the 110%-of-forward call and sell the 90%-of-forward put.",
+    }[el("structure").value] + " All strikes are set at inception.";
+  dl("attribution", [
+    ["Forward move on options", signed((vF - v0) * normal)],
+    ["Initial forward hedge", signed(hedge * normal)],
+    ["Parallel IV shift", signed((vL - vF) * normal)],
+    ["Skew twist", signed((vS - vL) * normal)],
+    ["Hedged total", signed(total)],
+  ]);
+  const pts = Array.from({ length: 61 }, (_, i) => {
+    const x = -15 + i / 2,
+      n = f0 * (1 + x / 100),
+      p = (book(n, level, twist) - v0) * normal;
+    return [x, p, p - delta * (n - f0) * normal];
+  });
+  const lo = Math.min(-0.01, ...pts.flatMap((r) => r.slice(1))),
+    hi = Math.max(0.01, ...pts.flatMap((r) => r.slice(1)));
+  const X = (x) => 50 + (x + 15) * 19.5,
+    Y = (y) => 177 - (148 * (y - lo)) / (hi - lo);
+  let html = "";
+  for (const v of [lo, 0, hi])
+    html +=
+      '<path d="M50 ' +
+      Y(v) +
+      'H637" stroke="#41515a" stroke-dasharray="3 3"/>' +
+      svgText(43, Y(v) + 4, fmt(v, 1), "end");
+  html +=
+    svgPath(
+      pts.map(([x, y]) => [X(x), Y(y)]),
+      "#6cdac9",
+    ) +
+    svgPath(
+      pts.map(([x, , y]) => [X(x), Y(y)]),
+      "#ffbf7e",
+    );
+  html +=
+    '<path d="M' +
+    X(move) +
+    ' 20V180" stroke="#c3d3cc" stroke-dasharray="3 3"/>';
+  for (const x of [-15, -5, 5, 15]) html += svgText(X(x), 204, x + "%");
+  el("pnlChart").innerHTML = html;
+}
+function sync() {
+  el("tenor").value = el("riskTenor").value = expiry;
+  el("surface").hidden = risk;
+  el("risk").hidden = !risk;
+  el("surfaceTab").setAttribute("aria-pressed", !risk);
+  el("riskTab").setAttribute("aria-pressed", risk);
+  if (risk) riskView();
+  else {
+    mesh();
+    smile();
+    scorecard();
+  }
+}
+function market() {
+  m = models[Number(el("market").value)];
+  expiry = Math.min(2, m.days.length - 1);
+  options(
+    el("tenor"),
+    m.days.map((d) => d + " days"),
+  );
+  options(
+    el("riskTenor"),
+    m.days.map((d) => d + " days"),
+  );
+  el("source").textContent = m.source;
+  el("moneyness").value = Math.max(
+    0,
+    Math.min(100, (-100 * m.domain[0]) / (m.domain[1] - m.domain[0])),
+  );
+  sync();
+}
+options(
+  el("market"),
+  models.map((x) => x.name),
+);
+el("market").onchange = market;
+for (const id of ["tenor", "riskTenor"])
+  el(id).onchange = (e) => {
+    expiry = Number(e.target.value);
+    sync();
+  };
+el("moneyness").oninput = sync;
+el("surfaceTab").onclick = () => {
+  risk = false;
+  sync();
+};
+el("riskTab").onclick = () => {
+  risk = true;
+  sync();
+};
+for (const id of ["move", "level", "twist"]) el(id).oninput = riskView;
+el("structure").onchange = riskView;
+el("clear").onclick = () => {
+  for (const id of ["move", "level", "twist"]) el(id).value = 0;
+  riskView();
+};
+new ResizeObserver(() => {
+  if (!risk) mesh();
+}).observe(el("mesh"));
+market();
+
+    </script>
+  </body>
+</html>
