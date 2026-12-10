@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar PPA Desk · Sion</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><a href="../index.html">← Research portfolio</a><a href="https://github.com/Yannrvt29/Yannrvt29.github.io/blob/main/solar/README.md">Model notes ↗</a></header>
+<section class="intro"><div class="over">Sion, Valais · 10 MWp photovoltaic plant</div><h1>Solar PPA desk</h1><p>Buy every MWh the plant generates at a fixed price. Sell it into the Swiss day-ahead market.</p></section>
+<div class="layout"><aside class="card controls"><h2>Contract terms</h2>
+<div class="pair"><label>Delivery year<select id="year"></select></label><label>Quarter<select id="q"><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></label></div>
+<fieldset><legend>Panel layout</legend><div class="toggle"><button id="south" aria-pressed="true">South</button><button id="east_west" aria-pressed="false">East / west</button></div></fieldset>
+<label>Fixed purchase price <span>CHF/MWh</span><input id="strike" type="number" step="0.01" value="90"></label>
+<label>Buyer’s variable cost <span>CHF/MWh</span><input id="cost" type="number" step="0.01" min="0" value="4"></label>
+<button id="prior" class="action">Use trailing three-year offer</button><p class="note" id="priorNote"></p>
+</aside><section class="card day"><div class="caprow"><div><div class="over">Hourly delivery profile</div><h2>When the plant sells</h2></div><label>Swiss delivery day<input type="date" id="day"></label></div>
+<div class="chartHead"><span class="dot gen"></span>Generation, MW <span class="dot spot"></span>Spot price, CHF/MWh</div>
+<svg id="chart" viewBox="0 0 760 254" role="img" aria-label="Hourly generation bars and spot-price line on aligned local time axes"></svg>
+<div class="inspect"><label for="hour">Inspect hour</label><input id="hour" type="range" min="0" value="12"><output id="hourValue"></output></div></section></div>
+<section class="kpis" aria-label="Quarter results"><div><small>Plant capture price</small><strong id="capture"></strong><span>CHF per generated MWh</span></div><div><small>Flat market average</small><strong id="flat"></strong><span>CHF per delivery MWh</span></div><div><small>Buyer’s break-even strike</small><strong id="be"></strong><span>CHF/MWh after variable cost</span></div><div><small>Buyer’s quarter margin</small><strong id="margin"></strong><span>CHF after contract and costs</span></div></section>
+<div class="layout bottom"><section class="card"><div class="over">Buyer’s ledger · quarter</div><h2>From spot sales to margin</h2><dl id="ledger"></dl></section>
+<section class="card"><div class="caprow"><div><div class="over">National comparison</div><h2>Plant versus Swiss PV</h2></div><a href="quarters.csv" download>Results CSV ↓</a></div>
+<div class="chartHead"><span class="dot gen"></span>Plant capture <span class="dot ref"></span>Official SFOE reference</div><svg id="bench" viewBox="0 0 720 160" role="img" aria-label="Quarterly plant capture and national photovoltaic reference prices"></svg><p class="note" id="delta"></p></section></div>
+<footer>Historical scenarios · PVGIS modeled production · Swiss day-ahead prices from Energy-Charts / SMARD · ECB exchange rates via Frankfurter · Swiss Federal Office of Energy benchmarks</footer></main>
+<script src="data.js"></script><script src="viewer.js"></script></body></html>
